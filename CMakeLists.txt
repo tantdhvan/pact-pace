@@ -1,0 +1,27 @@
+cmake_minimum_required(VERSION 3.16)
+project(pact_pace LANGUAGES CXX)
+
+add_library(allocation OBJECT src/oracle.cpp src/applications.cpp src/proposed.cpp src/baselines.cpp)
+target_compile_features(allocation PUBLIC cxx_std_17)
+target_include_directories(allocation PUBLIC include)
+# Apply the same floating-point contract to the library, runner and tests.
+if(MSVC)
+    target_compile_options(allocation PUBLIC /fp:strict)
+else()
+    target_compile_options(allocation PUBLIC -fno-fast-math -ffp-contract=off)
+    target_compile_options(allocation PRIVATE -Wall -Wextra -Wpedantic $<$<CONFIG:Release>:-O2>)
+endif()
+
+add_executable(pact_pace src/main.cpp)
+target_link_libraries(pact_pace PRIVATE allocation)
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(verify_experiments tests/verify_experiments.cpp)
+    target_link_libraries(verify_experiments PRIVATE allocation)
+    add_executable(verify_proposed tests/verify_proposed.cpp)
+    target_include_directories(verify_proposed PRIVATE src)
+    target_link_libraries(verify_proposed PRIVATE allocation)
+    add_test(NAME algorithms COMMAND verify_experiments)
+    add_test(NAME proposed_methods COMMAND verify_proposed)
+endif()

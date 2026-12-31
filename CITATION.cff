@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Please cite this software and the accompanying manuscript when using these experiments."
+type: software
+title: "PACE and PACT: Regularized DR-Submodular Maximization on the Integer Lattice under a Size Constraint"
+authors:
+  - family-names: Tran
+    given-names: Tan D.
+    orcid: "https://orcid.org/0000-0001-5866-8458"
+    affiliation: Phenikaa University
+repository-code: "https://github.com/tantdhvan/pact-pace"
+license: MIT
+keywords:
+  - resource allocation
+  - diminishing returns
+  - DR-submodular maximization
+  - profit maximization
+  - integer lattice
+abstract: >-
+  C++17 algorithms, experimental configurations, measurements, integer
+  allocations and scripts for regularized DR-submodular maximization
+  under a size constraint.
+references:
+  - type: unpublished
+    title: "Regularized DR-Submodular Maximization on the Integer Lattice under a Size Constraint"
+    authors:
+      - family-names: Tran
+        given-names: Uyen T.T.
+        orcid: "https://orcid.org/0009-0004-4775-6283"
+        affiliation: Phenikaa University
+      - family-names: Tran
+        given-names: Tan D.
+        orcid: "https://orcid.org/0000-0001-5866-8458"
+        affiliation: Phenikaa University

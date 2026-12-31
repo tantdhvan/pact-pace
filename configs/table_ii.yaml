@@ -1,0 +1,8 @@
+# Independent measurements at the common quarter-capacity budget.
+percent: [25]
+ranking: binary64
+order:
+  FilmTrust: [DG, CSG, PACE]
+  NIPS: [DG, CSG, PACE]
+  Facebook: [USG, LYG, PACT]
+  AstroPh: [USG, LYG, PACT]
